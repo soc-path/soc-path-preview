@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسار SOC | من الصفر لمحلل أمن سيبراني</title>
+<meta name="description" content="مسار تعليمي عربي كامل من الصفر إلى محلل SOC مستوى أول: دروس، تدريب عملي، تقدم محفوظ ورتبة تتغير مع كل ساعة.">
+<meta name="theme-color" content="#0E5C52">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFAF7; --card:#FFFFFF; --sand:#F4F0E8; --sand-2:#EDE7DB;
+  --ink:#101418; --ink-2:#59636F; --ink-3:#8A929C; --line:#E8E3D9;
+  --teal:#0E5C52; --teal-2:#0A463F; --teal-soft:#E7F0ED; --amber:#B8862F;
+  --r-lg:22px; --r-md:14px; --r-sm:10px;
+  --sh-1:0 1px 2px rgba(16,20,24,.04);
+  --sh-2:0 10px 30px -18px rgba(16,20,24,.28), 0 2px 6px rgba(16,20,24,.04);
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:16.5px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+img,svg,iframe{max-width:100%}
+h1,h2,h3,h4,h5{margin:0;font-weight:600;line-height:1.2;letter-spacing:-.015em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.muted{color:var(--ink-2)}
+.small{font-size:13.5px;line-height:1.7}
+.kicker{font-size:13px;color:var(--teal);font-weight:500;letter-spacing:.01em}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:26px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;letter-spacing:-.01em;white-space:nowrap}
+.brand .dot{width:30px;height:30px;border-radius:9px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+.nav{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.nav a{font-size:14.5px;color:var(--ink-2);padding:8px 12px;border-radius:var(--r-sm);transition:.16s}
+.nav a:hover{color:var(--ink);background:var(--sand)}
+.nav a.on{color:var(--ink);background:var(--sand-2);font-weight:500}
+.nav .sep{width:1px;height:22px;background:var(--line);margin:0 10px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font:inherit;font-size:14.5px;font-weight:500;padding:11px 18px;border-radius:var(--r-sm);cursor:pointer;
+  transition:.16s;white-space:nowrap}
+.btn:hover{border-color:#D8D1C4;transform:translateY(-1px)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.pri:hover{background:var(--teal-2);border-color:var(--teal-2)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ink-2)}
+.btn.ghost:hover{background:var(--sand);color:var(--ink)}
+.btn.sm{padding:8px 13px;font-size:13.5px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.wide{width:100%}
+
+/* account menu */
+.acct{position:relative}
+.acct > summary{list-style:none;display:flex;align-items:center;gap:9px;cursor:pointer;padding:6px 10px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.acct > summary::-webkit-details-marker{display:none}
+.acct .av{width:28px;height:28px;border-radius:50%;background:var(--teal-soft);color:var(--teal-2);display:grid;place-items:center;font-size:13px;font-weight:600}
+.acct .nm{font-size:13.5px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct .menu{position:absolute;inset-inline-start:0;top:calc(100% + 8px);min-width:200px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);box-shadow:var(--sh-2);padding:6px;z-index:60}
+.acct .menu a,.acct .menu button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;background:none;
+  font:inherit;font-size:14px;color:var(--ink);border-radius:9px;cursor:pointer;text-align:start}
+.acct .menu a:hover,.acct .menu button:hover{background:var(--sand)}
+.acct .menu .tag{margin-inline-start:auto;font-size:11px;color:var(--teal);background:var(--teal-soft);padding:2px 7px;border-radius:999px}
+
+/* hero */
+.hero{padding:84px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--teal-2);background:var(--teal-soft);
+  padding:6px 12px;border-radius:999px;font-weight:500}
+.hero h1{font-size:clamp(34px,4.4vw,60px);line-height:1.14;margin:22px 0 18px;letter-spacing:-.028em;font-weight:600}
+.hero .lead{font-size:clamp(16px,1.5vw,18.5px);color:var(--ink-2);max-width:52ch;line-height:1.8}
+.hero-cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;align-items:center}
+.hero-note{margin-top:16px;font-size:13px;color:var(--ink-3)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:var(--r-lg);overflow:hidden;margin-top:56px}
+.stat{background:var(--card);padding:22px 24px}
+.stat b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:13px;color:var(--ink-2)}
+.hero-caption{margin-top:16px;font-size:13.5px;color:var(--ink-2);max-width:72ch;line-height:1.85}
+
+/* first lesson card */
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-2);overflow:hidden}
+.lcard .thumb{position:relative;aspect-ratio:16/9;background:var(--sand-2);overflow:hidden}
+.lcard .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.lcard .thumb{display:block}
+.lcard .play{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(16,20,24,0) 40%,rgba(16,20,24,.42))}
+.lcard .play i{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.lcard .play i::after{content:"";width:0;height:0;border-inline-start:18px solid var(--teal-2);border-block:11px solid transparent;margin-inline-start:4px}
+.lcard .body{padding:20px 22px 22px}
+.lcard .row{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-2);margin-bottom:8px}
+.lcard h3{font-size:19px;margin-bottom:6px}
+.lcard p{font-size:13.5px;color:var(--ink-2)}
+.lcard .foot{display:flex;align-items:center;gap:10px;margin-top:16px}
+
+/* sections */
+.block{padding:74px 0}
+.block.tight{padding:52px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(23px,2.4vw,32px);letter-spacing:-.02em}
+.sec-head p{color:var(--ink-2);font-size:14.5px;margin-top:8px;max-width:62ch}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--sand);color:var(--teal-2);display:grid;place-items:center;font-size:13px;font-weight:600;margin-bottom:14px}
+.step h4{font-size:16.5px;margin-bottom:6px}
+.step p{font-size:13.5px;color:var(--ink-2)}
+
+/* stages */
+.stages{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 28px 22px;overflow:hidden}
+.stage:nth-child(2n){background:var(--sand)}
+.stage .big{position:absolute;inset-inline-end:22px;top:10px;font-size:64px;font-weight:600;color:rgba(16,20,24,.06);line-height:1}
+.stage h3{font-size:19px;margin-bottom:8px}
+.stage p{font-size:13.5px;color:var(--ink-2);max-width:44ch;min-height:44px}
+.stage .meta{display:flex;gap:16px;font-size:12.5px;color:var(--ink-2);margin-top:16px;padding-top:14px;border-top:1px solid rgba(16,20,24,.08)}
+.stage .bar{height:4px;background:rgba(16,20,24,.08);border-radius:999px;margin-top:12px;overflow:hidden}
+.stage .bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+
+/* rank strip */
+.rstrip{display:flex;align-items:center;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 28px;flex-wrap:wrap}
+.rstrip .now{font-size:13px;color:var(--ink-2)}
+.rstrip .rankname{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.rstrip .bar{flex:1;min-width:180px;height:6px;background:var(--sand-2);border-radius:999px;overflow:hidden}
+.rstrip .bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+
+/* cta band */
+.band{background:var(--teal);color:#fff;border-radius:var(--r-lg);padding:52px 44px;display:flex;align-items:center;
+  justify-content:space-between;gap:28px;flex-wrap:wrap}
+.band h2{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.02em}
+.band p{color:rgba(255,255,255,.78);font-size:14.5px;margin-top:8px}
+.band .btn{background:#fff;color:var(--teal-2);border-color:#fff}
+.band .btn:hover{background:#F2F7F5}
+
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:80px;padding:30px 0 44px}
+.foot .row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+
+/* notice */
+.note{margin:16px auto 0;max-width:var(--max);padding:12px 18px;border-radius:var(--r-sm);font-size:14px;border:1px solid var(--line);background:var(--card)}
+.note.ok{border-color:#CFE3DC;background:var(--teal-soft);color:var(--teal-2)}
+.note.err{border-color:#EFD2CF;background:#FCEFEE;color:#8C2F26}
+
+/* auth */
+.auth-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:64px 0 90px}
+.auth-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:34px}
+.auth-card h1{font-size:26px;margin-bottom:6px}
+.auth-card .sub{font-size:14px;color:var(--ink-2);margin-bottom:24px}
+.tabs{display:flex;gap:6px;background:var(--sand);padding:5px;border-radius:var(--r-sm);margin-bottom:24px}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-size:14px;padding:9px;border-radius:8px;cursor:pointer;color:var(--ink-2)}
+.tabs button.on{background:var(--card);color:var(--ink);font-weight:500;box-shadow:var(--sh-1)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);font:inherit;font-size:15px;background:var(--paper);color:var(--ink)}
+.field input:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(14,92,82,.1)}
+.auth-side h2{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;margin-bottom:16px}
+.auth-side ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.auth-side li{display:flex;gap:12px;font-size:14.5px;color:var(--ink-2)}
+.auth-side li b{color:var(--ink);font-weight:500}
+.auth-side li .tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-size:12px;margin-top:2px}
+
+/* learn */
+.learn{display:grid;grid-template-columns:1fr 372px;gap:36px;align-items:start;padding:34px 0 90px}
+.player-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-2)}
+.player{position:relative;aspect-ratio:16/9;background:#0B0F12}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lesson-body{padding:26px 30px 30px}
+.lesson-body .crumb{font-size:12.5px;color:var(--ink-2);display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.lesson-body h2{font-size:clamp(21px,2.2vw,27px);letter-spacing:-.02em}
+.lesson-body .sum{font-size:14.5px;color:var(--ink-2);margin-top:10px;max-width:64ch}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;margin-top:24px}
+.box{background:var(--paper);padding:20px 22px}
+.box h5{font-size:12px;letter-spacing:.04em;color:var(--ink-3);font-weight:600;margin-bottom:8px}
+.box p{font-size:14px;line-height:1.8}
+.lesson-actions{display:flex;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.lesson-actions .spacer{flex:1}
+.done-pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--teal-2);background:var(--teal-soft);padding:5px 11px;border-radius:999px}
+
+/* rail */
+.rail{position:sticky;top:92px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;max-height:calc(100vh - 120px);overflow:auto}
+.rail-head{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.rail-head .lbl{font-size:12px;color:var(--ink-2);display:flex;justify-content:space-between;margin-bottom:8px}
+.rail-head .bar{height:5px;background:var(--sand-2);border-radius:999px;overflow:hidden}
+.rail-head .bar i{display:block;height:100%;background:var(--teal)}
+.rail .stg{font-size:12px;color:var(--ink-3);margin:16px 4px 6px;font-weight:500}
+.rail a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r-sm);font-size:13.5px;color:var(--ink-2);transition:.14s}
+.rail a:hover{background:var(--sand)}
+.rail a.on{background:var(--teal-soft);color:var(--teal-2);font-weight:500}
+.rail a.locked{color:var(--ink-3);cursor:not-allowed}
+.rail a .ic{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:10px}
+.rail a.done .ic{background:var(--teal);border-color:var(--teal);color:#fff}
+.rail a.on .ic{border-color:var(--teal);background:#fff;color:var(--teal)}
+.rail a .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* me / rank */
+.page-head{padding:44px 0 8px}
+.page-head h1{font-size:clamp(24px,2.8vw,34px);letter-spacing:-.02em}
+.page-head p{color:var(--ink-2);font-size:14.5px;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-top:26px}
+.card{background:var(--card);padding:24px 26px}
+.card b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.card span{font-size:13px;color:var(--ink-2)}
+.next-rank{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 26px}
+.next-rank .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:14px;margin-bottom:12px}
+.next-rank .bar{height:7px;background:var(--sand-2);border-radius:999px;overflow:hidden}
+.next-rank .bar i{display:block;height:100%;background:var(--teal)}
+.ladder{display:grid;gap:8px;margin-top:16px}
+.rank{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px}
+.rank.on{border-color:var(--teal);background:var(--teal-soft)}
+.rank .h{font-size:13px;color:var(--ink-2);min-width:52px}
+.rank b{font-size:15.5px;min-width:132px}
+.rank .note{flex:1;font-size:13px;color:var(--ink-2);margin:0;padding:0;background:none;border:0;max-width:none}
+.rank .pill{font-size:11.5px;color:var(--teal-2);background:#fff;border:1px solid var(--teal);padding:3px 10px;border-radius:999px;white-space:nowrap}
+
+/* admin */
+.table{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-top:22px}
+.trow{display:grid;grid-template-columns:1.4fr .8fr auto;gap:16px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);font-size:14px}
+.trow:last-child{border-bottom:0}
+.trow.head{background:var(--sand);font-size:12px;color:var(--ink-2);font-weight:500}
+.trow select{font:inherit;font-size:13.5px;padding:7px 10px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--paper)}
+.role-badge{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--sand);color:var(--ink-2)}
+.role-badge.admin{background:var(--teal-soft);color:var(--teal-2)}
+
+/* mobile */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero{padding:48px 0 20px}
+  .learn{grid-template-columns:1fr;gap:24px}
+  .rail{position:static;max-height:none;order:2}
+  .auth-wrap{grid-template-columns:1fr;padding:36px 0 60px}
+  .auth-side{order:-1}
+  .stages,.steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+  .boxes{grid-template-columns:1fr}
+  .block{padding:52px 0}
+  .band{padding:34px 26px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 18px}
+  .top-in{height:60px;gap:12px}
+  .nav a{padding:7px 9px;font-size:13.5px}
+  .brand span:last-child{display:none}
+  .acct .nm{display:none}
+  .hero h1{font-size:31px}
+  .lesson-body{padding:20px}
+  .rank{flex-wrap:wrap;row-gap:4px;padding:14px 16px}
+  .rank .note{flex-basis:100%;order:3}
+  .rank .pill{flex:none}
+  .trow{grid-template-columns:1fr auto;gap:10px}
+  .trow.head{display:none}
+  .foot{margin-top:48px}
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = "https://xsscurwfvmsurggevvqm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ZhYnRLHYvvkw_4HKLWmqrw_j7uEtL4g";
+
+const STAGES = [
+  {n:1, title:"الأساسيات", desc:"تفهم الشبكة والأنظمة قبل أي أمن. من غيرها كل حاجة بعدها بتبقى كلام محفوظ."},
+  {n:2, title:"الشبكة والهجمات", desc:"تشوف الترافيك بعينك وتفهم حركة المهاجم على خريطة MITRE ATT&CK."},
+  {n:3, title:"الـSIEM والتحليل", desc:"اللوجز بقت بيانات كتير، وهنا تتعلم تنقي فيها وتطلع الأليرت الصح."},
+  {n:4, title:"التحقيق والإثبات", desc:"تحقيق كامل من أول إشعار لآخر تقرير مكتوب بالإنجليزي."},
+  {n:5, title:"السوق والشهادة", desc:"الشهادة اللي تستحق فلوسها، الـCV، الانترفيو، والتقديم على وظايف القاهرة."}
+];
+
+const LESSONS = [
+ {id:1, s:1, title:"إيه اللي بيعمله محلل SOC فعلاً", kicker:"الشغلانة نفسها", kind:"video", video:"3sXdGj1017c", minutes:20,
+  summary:"قبل أي كورس: يوم المحلل الحقيقي أليرتات وتذاكر وشيفتات، مش أفلام.",
+  task:"اكتب ٦ سطور بالعربي: إيه اللي هتعمله في أول ساعة من شيفت مسائي، وإيه اللي هتعمله لما تشك في أليرت.",
+  check:"تقدر تشرح لحد مش تقني الفرق بين false positive و incident من غير ما تقرا من الورقة."},
+ {id:2, s:1, title:"الشبكات من الأول للآخر", kicker:"Networking", kind:"video", video:"qiQR5rTSshw", minutes:240,
+  summary:"كورس شبكات كامل ٩ ساعات. متتفرجش عليه مرة واحدة، خده على ٦ جلسات.",
+  task:"ارسم على ورقة شبكة صغيرة: راوتر، سويتش، جهازين، DNS، فايروول. واكتب جنب كل سطر البورت اللي بيمشي عليه.",
+  check:"تجاوب: إيه الفرق بين TCP و UDP؟ وإيه اللي بيحصل بالظبط لما تكتب عنوان موقع في المتصفح؟"},
+ {id:3, s:1, title:"لينكس في المتصفح", kicker:"Linux CLI", kind:"video", video:"rZsJieGi8os", minutes:120,
+  summary:"محلل SOC بيقضي نص يومه في تيرمنال. الكورس ده على Kali، والأوامر نفسها في أي لينكس.",
+  task:"على Killercoda (تيرمنال لينكس في المتصفح، مجاني) نفّذ: ls, cd, cat, grep, find, ps aux, ss -tulpn, chmod, whoami.",
+  check:"تقدر تلاقي ملف في مجلد متفرع وتقرا آخر ٢٠ سطر من لوج من غير ما تفتح واجهة."},
+ {id:4, s:1, title:"ويندوز ولوج النظام", kicker:"Windows Event Logs", kind:"video", video:"OfTDtT11g2M", minutes:20,
+  summary:"أهم مصدر لوج في الشركات. من غير ما تحفظ أرقام، افهم شكل الحدث.",
+  task:"افتح Event Viewer على جهازك (مش محتاج جهاز وهمي) وروح Security، ولاقي حدث 4625 فاشل و4624 ناجح، واكتب الـLogon Type في كل واحد.",
+  check:"تشرح الفرق بين 4624 و4625 و4688 وتقول إيه اللي يخليك تشك في 4624."},
+ {id:5, s:1, title:"TryHackMe: Pre Security", kicker:"مختبر تفاعلي · يفتح في تاب جديد", kind:"lab", url:"https://tryhackme.com/path/outline/presecurity", minutes:1140,
+  summary:"المسار الأول اللي بدأت فيه. ٧ وحدات و٣١ مختبر، حوالي ١٩ ساعة. المتصفح كافي.",
+  task:"خلّص المسار كله، وكل مصطلح جديد اكتبه في نوتة واحدة بالعربي وبالإنجليزي.",
+  check:"تعدّي اختبار المسار، وتشرح OSI و DNS في دقيقة واحدة لكل واحد."},
+ {id:6, s:1, title:"Cisco NetAcad: مقدمة الأمن السيبراني", kicker:"منصة تفاعلية · يفتح في تاب جديد", kind:"lab", url:"https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US", minutes:360,
+  summary:"كورس مجاني ٦ ساعات من سيسكو، بيديك اللغة الرسمية للمجال وشهادة إتمام.",
+  task:"خلّص الكورس وامتحاناته، وسجّل الشهادة في مكان واحد مع باقي شهاداتك.",
+  check:"عندك شهادة إتمام محفوظة، وتقدر تفرّق بين threat و vulnerability و risk بمثال من حياتك."},
+ {id:7, s:2, title:"Wireshark من الصفر", kicker:"Packet Analysis", kind:"video", video:"nWvscuxqais", minutes:60,
+  summary:"أول مرة تشوف الباكتس بعينك. الفلتر هو ٩٠٪ من الشغل.",
+  task:"حمّل ملف pcap تدريبي من cloudshark وطلّع منه: أكتر IP بيتكلم، وأكتر بورت، وأول طلب HTTP.",
+  check:"تكتب display filter من غير مساعدة، وتشرح الفرق بين capture filter و display filter."},
+ {id:8, s:2, title:"MITRE ATT&CK للفهم مش للحفظ", kicker:"Frameworks", kind:"video", video:"8Q6fts0KJ4o", minutes:15,
+  summary:"التكتيك هو الهدف، التقنية هي الطريقة. ده اللي يخلي تحقيقك له شكل.",
+  task:"خد أليرت PowerShell مشفّر (base64) وحدد التكتيك والتقنية ورقمها من موقع MITRE.",
+  check:"تقدر تربط ٣ أحداث في تحقيق واحد بثلاث تقنيات وتقول ليه."},
+ {id:9, s:2, title:"MITRE الرسمي في ٣ دقايق", kicker:"Frameworks", kind:"video", video:"Yxv1suJYMI8", minutes:10,
+  summary:"شرح المنظمة نفسها للفريمورك. قصير ومفيد كتثبيت.",
+  task:"افتح attack.mitre.org وجيب صفحة تقنية واحدة وقارنها بملاحظاتك من الدرس اللي قبله.",
+  check:"تعرف من صفحة التقنية: الوصف، أمثلة المجموعات، والكشف المقترح."},
+ {id:10, s:2, title:"TryHackMe: Cyber Security 101", kicker:"مختبر تفاعلي · يفتح في تاب جديد", kind:"lab", url:"https://tryhackme.com/path/outline/cybersecurity101", minutes:2748,
+  summary:"١٤ وحدة و٥٦ مختبر، حوالي ٤٦ ساعة. ده العمود الفقري للمرحلة.",
+  task:"خلّص المسار، وسجّل اسم كل room علّمك حاجة جديدة في النوتة.",
+  check:"عندك شهادة إتمام المسار، وتقدر تقرا لوج ويب وتطلع منه هجمة."},
+ {id:11, s:3, title:"الـSIEM إيه أصلاً", kicker:"SIEM", kind:"video", video:"awz9hugFdYg", minutes:15,
+  summary:"الـSIEM بيجمع اللوجز ويربطها ويطلع أليرت. ليه الشركات بتدفع فيه ملايين.",
+  task:"اكتب في ٥ سطور: إيه اللي يخلي أليرت يستاهل تشوفه، وإيه اللي يخليه noise.",
+  check:"تفرّق بين event و alert و incident بمثال واحد لكل واحد."},
+ {id:12, s:3, title:"Splunk من الصفر", kicker:"SPL", kind:"video", video:"Uolnlnxz9Ww", minutes:90,
+  summary:"أكتر SIEM بيتطلب في إعلانات الوظايف. الـSPL هي اللغة اللي هتكتبها كل يوم.",
+  task:"على Splunk Free أو TryHackMe Splunk room، اكتب ٥ بحث: فشل تسجيل دخول، أكتر ١٠ IP، عمليات PowerShell، حسابات جديدة، وتصدير بيانات.",
+  check:"تكتب بحث SPL فيه stats و where و sort من غير نسخ من فيديو."},
+ {id:13, s:3, title:"تحليل إيميل مشبوه", kicker:"Phishing", kind:"video", video:"1bue2RWrFvA", minutes:20,
+  summary:"٧٠٪ من الاختراقات بتبدأ من إيميل. الهيدرز هي الأدلة.",
+  task:"خد إيميل مشبوه من BTLO (تحدي مجاني) وحلّل الهيدرز في MXToolbox: SPF و DKIM و DMARC و Return-Path.",
+  check:"تطلع الدومين الحقيقي للمرسل وتقول ليه الإيميل مزيف، وبتكتب التذكرة بالإنجليزي."},
+ {id:14, s:3, title:"مؤشرات الاختراق IOC", kicker:"Threat Intel", kind:"video", video:"rw-sN2m4xqA", minutes:20,
+  summary:"إزاي تجمع الخيوط: حدث غريب + اتصال غريب + ملف جديد = قصة.",
+  task:"من نفس التحدي، اجمع ٥ مؤشرات (هاش، IP، دومين، مفتاح ريجستري، عملية) واكتب مصدر كل واحد.",
+  check:"مؤشراتك مربوطة بأدلة من اللوج، مش من جوجل."},
+ {id:15, s:3, title:"LetsDefend: أليرتات حقيقية", kicker:"منصة تفاعلية · يفتح في تاب جديد", kind:"lab", url:"https://app.letsdefend.io", minutes:600,
+  summary:"محاكي SOC حقيقي في المتصفح. الحساب المجاني بيدي أليرتات محدودة، كفاية للبداية.",
+  task:"حلّل ١٠ أليرتات. لكل واحد اكتب تذكرة: verdict، الدليل، الخطورة، والخطوة الجاية.",
+  check:"١٠ تذاكر بنفس الفورمات، و٧ منهم على الأقل حكمهم صح لما تراجعهم."},
+ {id:16, s:4, title:"تحليل المالوير", kicker:"Malware Triage", kind:"video", video:"qA0YcYMRWyI", minutes:300,
+  summary:"٥ ساعات من HuskyHacks. مش هتفتح عينات على جهازك، هتشتغل على VirusTotal و ANY.RUN.",
+  task:"خد ٣ عينات من التحديات المجانية، وطلّع لكل واحدة: النوع، السلوك، والـIOC.",
+  check:"تكتب تقرير صفحة واحدة عن عينة من غير ما تشغلها على جهازك."},
+ {id:17, s:4, title:"Threat Intel في الترياج", kicker:"CTI", kind:"video", video:"_tUKO5SBcFo", minutes:25,
+  summary:"الفرق بين أداة فحص (VirusTotal) واستخبارات (مين اللي ورا الهجمة).",
+  task:"خد IP من تحقيقك واعمل عليه: VT و AbuseIPDB و Shodan، واكتب مين صاحبه وليه مشبوه.",
+  check:"تفرّق بين lookup و attribution، ومتقولش مشبوه من غير دليل."},
+ {id:18, s:4, title:"تحدي ٣٠ يوم SOC", kicker:"MyDFIR · سلسلة مجانية", kind:"lab", url:"https://www.youtube.com/playlist?list=PLG6KGSNK4PuBb0OjyDIdACZnb8AoNBeq6", minutes:1200,
+  summary:"٣٠ يوم بناء مختبر سحابي وتحقيقات كاملة. الجزء العملي اللي يفرّقك عن اللي بيتفرج بس.",
+  task:"خلّص ١٠ أيام على الأقل، واعمل تحقيق واحد كامل بنفسك ووثّقه.",
+  check:"عندك تحقيق واحد منشور أو محفوظ تقدر تعرضه في انترفيو."},
+ {id:19, s:4, title:"مشروع التحقيق الكامل", kicker:"Project", kind:"task", minutes:480,
+  summary:"مفيش فيديو هنا. ده شغلك إنت.",
+  task:"اختار قضية من BTLO أو CyberDefenders، واكتب تقرير ٢-٣ صفحات بالإنجليزي: ملخص، تايم لاين، IOCs، MITRE، توصية.",
+  check:"التقرير يقراه محلل L2 ويعرف يعمل إيه من غير ما يسألك."},
+ {id:20, s:5, title:"الشهادة اللي تستحق فلوسها", kicker:"Certifications", kind:"task", minutes:60,
+  summary:"متدفعش في أول شهر. الترتيب: SEC1 من TryHackMe، وبعدها Security+ لو الميزانية سمحت. BTL1 لو السوق البريطاني، SC-200 لو الشركة مايكروسوفت.",
+  task:"اكتب خطة دفع على ٣ شهور: إيه اللي هتدفع فيه الشهر ده، وإيه اللي مستني.",
+  check:"عندك مبلغ محدد وميعاد محدد لكل شهادة."},
+ {id:21, s:5, title:"الـCV والبورتفوليو", kicker:"Job Ready", kind:"task", minutes:120,
+  summary:"السيرة صفحة واحدة بالإنجليزي، والبورتفوليو ٣ تحقيقات منشورة.",
+  task:"اعمل repo على GitHub فيه ٣ تقارير، وحدّث الـCV بمهارات وأدوات وشهادات.",
+  check:"لينك البورتفوليو شغال ومفتوح لأي حد، والـCV يقراه ريكروتر في ٣٠ ثانية."},
+ {id:22, s:5, title:"انترفيو L1", kicker:"Interview", kind:"video", video:"fWJc9rPprSs", minutes:35,
+  summary:"٢٠ سؤال بيتكرروا في انترفيوهات SOC L1. جاوب بصوت عالي، مش في دماغك.",
+  task:"سجّل نفسك بتجاوب على ١٠ أسئلة، واسمعللك واصلح.",
+  check:"تجاوب على CIA triad و MITRE و4624 و false positive في أقل من دقيقة لكل واحد."},
+ {id:23, s:5, title:"التقديم على وظايف القاهرة", kicker:"Applications", kind:"task", minutes:120,
+  summary:"وظايف L1 في مصر أغلبها القاهرة: بنوك، تليكوم، وشركات خدمات مُدارة. والانترنشيب أسهل باب.",
+  task:"جهّز شيت بـ١٥ وظيفة L1 أو SOC intern مفتوحة، وقدّم على ٥ في الأسبوع.",
+  check:"٥ تقديمات حقيقية في الأسبوع الأول، وكل واحدة ليها متابعة."},
+ {id:24, s:5, title:"TryHackMe: SOC Level 1", kicker:"مختبر تفاعلي · يفتح في تاب جديد", kind:"lab", url:"https://tryhackme.com/path/outline/soclevel1", minutes:3930,
+  summary:"المسار الرسمي لـSOC L1: ١٤ وحدة و٦٥ مختبر، حوالي ٦٥ ساعة. ده اللي بيخليك جاهز فعلاً.",
+  task:"خلّص المسار بالكامل، وخد شهادة الإتمام.",
+  check:"تعدّي الـcapstone challenges، وتعرف تتعامل مع Splunk و Elastic في نفس التحقيق."}
+];
+
+const RANKS = [
+  {name:"مبتدئ", at:0, note:"قبل أي حاجة"},
+  {name:"متعلم", at:10, note:"بدأت تفهم المجال"},
+  {name:"متدرب", at:40, note:"الأساسيات بقت في إيدك"},
+  {name:"محلل تحت التدريب", at:80, note:"بتقرا أليرتات"},
+  {name:"محلل SOC", at:130, note:"جاهز لانترفيو L1"},
+  {name:"محلل SOC أول", at:200, note:"خبرة سنة+"},
+  {name:"خبير", at:260, note:"تخصص"}
+];
+
+let sb = null;
+try { if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { console.warn(e); }
+
+const state = { user:null, profile:null, done:new Set(), active:null, msg:null, loading:true };
+const bdi = (t="")=>String(t).replace(/([A-Za-z][A-Za-z0-9_+\-\.]{1,24})/g,"<bdi>$1</bdi>");
+const esc = (s="")=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const totalMinutes = LESSONS.reduce((a,l)=>a+l.minutes,0);
+const doneMinutes = ()=>LESSONS.filter(l=>state.done.has(l.id)).reduce((a,l)=>a+l.minutes,0);
+const hours = m => m>=600 ? Math.round(m/60) : Math.round(m/6)/10;
+const rankFor = m => RANKS.slice().reverse().find(r=>m>=r.at*60) || RANKS[0];
+const nextRank = m => RANKS.find(r=>m < r.at*60) || null;
+const idx = id => LESSONS.findIndex(l=>l.id===id);
+const unlocked = id => { const i=idx(id); return i<=0 || state.done.has(LESSONS[i-1].id); };
+const stageLessons = n => LESSONS.filter(l=>l.s===n);
+function toast(text, kind="ok"){ state.msg={text,kind}; render(); setTimeout(()=>{ if(state.msg&&state.msg.text===text){ state.msg=null; render(); } }, 5200); }
+</script>
+<script>
+async function loadUser(){
+  if(!sb) return;
+  const { data:{ session } } = await sb.auth.getSession();
+  if(session && session.user){ state.user = session.user; await loadProfile(); await loadProgress(); }
+  else { state.user=null; state.profile=null; state.done=new Set(); }
+}
+async function loadProfile(){
+  const { data, error } = await sb.from("profiles").select("id,username,role").eq("id", state.user.id).maybeSingle();
+  if(error) console.warn(error.message);
+  if(!data){
+    const uname = (state.user.email||"user").split("@")[0];
+    const { data:made, error:e2 } = await sb.from("profiles").insert({id:state.user.id, username:uname, role:"user"}).select("id,username,role").maybeSingle();
+    if(e2) console.warn(e2.message);
+    state.profile = made || {id:state.user.id, username:uname, role:"user"};
+  } else state.profile = data;
+}
+async function loadProgress(){
+  const { data, error } = await sb.from("progress").select("lesson_id").eq("user_id", state.user.id);
+  if(error){ console.warn(error.message); return; }
+  state.done = new Set((data||[]).map(r=>r.lesson_id));
+}
+async function complete(id){
+  if(!state.user){ location.hash="#/auth"; return; }
+  const { error } = await sb.from("progress").insert({user_id:state.user.id, lesson_id:id});
+  if(error && !String(error.message).includes("duplicate")){ toast("مش قادر أحفظ التقدم: "+error.message,"err"); return; }
+  state.done.add(id);
+  const next = LESSONS[idx(id)+1];
+  toast(next? "تم. الدرس اللي بعده اتفتح" : "خلصت المسار كله");
+  if(next) state.active = next.id;
+  render();
+}
+async function uncomplete(id){
+  if(!state.user) return;
+  const { error } = await sb.from("progress").delete().eq("user_id", state.user.id).eq("lesson_id", id);
+  if(error){ toast("مش قادر أعدّل: "+error.message,"err"); return; }
+  state.done.delete(id); render();
+}
+</script>
+<script>
+/* ---------- chrome ---------- */
+function topBar(){
+  const h = location.hash || "#/";
+  const on = to => (to==="#/" ? h==="#/" : h.startsWith(to));
+  const link=(to,label)=>`<a href="${to}" class="${on(to)?"on":""}">${label}</a>`;
+  const initial = (state.profile&&state.profile.username ? state.profile.username.trim()[0] : "S").toUpperCase();
+  const name = state.profile&&state.profile.username ? state.profile.username : "";
+  const acct = state.user ? `
+    <details class="acct">
+      <summary>
+        <span class="av">${esc(initial)}</span>
+        <span class="nm">${esc(name)}</span>
+      </summary>
+      <div class="menu">
+        <a href="#/me">رتبتي وتقدمي</a>
+        <a href="#/learn">الدروس</a>
+        ${state.profile&&state.profile.role==="admin" ? `<a href="#/admin">لوحة الإدارة <span class="tag">مدير</span></a>` : ""}
+        <button data-act="logout">خروج</button>
+      </div>
+    </details>` : `
+    <a class="btn ghost sm" href="#/auth">تسجيل الدخول</a>
+    <a class="btn pri sm" href="#/auth">ابدأ مجانًا</a>`;
+  return `<header class="top"><div class="wrap top-in">
+    <a class="brand" href="#/"><span class="dot">S</span><span>مسار SOC</span></a>
+    <nav class="nav">
+      ${link("#/","المسار")}
+      ${link("#/learn","الدروس")}
+      <span class="sep"></span>
+      ${acct}
+    </nav>
+  </div></header>`;
+}
+function notice(){
+  if(!state.msg) return "";
+  return `<div class="wrap"><div class="note ${state.msg.kind==="err"?"err":"ok"}">${esc(state.msg.text)}</div></div>`;
+}
+function footer(){
+  return `<footer class="foot"><div class="wrap row">
+    <span>مسار SOC · موقع تعليمي مجاني</span>
+    <span>الفيديوهات ملك أصحابها وبتتشغل من مشغل يوتيوب الرسمي.</span>
+  </div></footer>`;
+}
+function rankLadder(m){
+  const cur = rankFor(m);
+  return `<div class="ladder">${RANKS.map(r=>`<div class="rank ${cur.name===r.name?"on":""}">
+      <span class="h num">${r.at} س</span>
+      <b>${r.name}</b>
+      <span class="note">${r.note}</span>
+      ${cur.name===r.name?'<span class="pill">إنت هنا</span>':""}
+    </div>`).join("")}</div>`;
+}
+
+/* ---------- home ---------- */
+function viewHome(){
+  const m = doneMinutes(), r = rankFor(m), nx = nextRank(m);
+  const first = LESSONS[0];
+  const started = state.done.size>0;
+  const pctToNext = nx ? Math.min(100, Math.round(((m - r.at*60) / ((nx.at - r.at)*60))*100)) : 100;
+  return `${topBar()}${notice()}
+  <section class="hero"><div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">من الصفر إلى محلل SOC مستوى أول</span>
+        <h1>مسار واحد واضح، من أول أمر في التيرمنال لحد أول انترفيو.</h1>
+        <p class="lead">٢٤ درس مرتبين بالترتيب الصح: فيديو جوه الصفحة، بعده مهمة عملية ومعيار تقيس بيه نفسك. تقدمك محفوظ، والرتبة بتتحرك مع كل ساعة تخلصها.</p>
+        <div class="hero-cta">
+          ${state.user
+            ? `<a class="btn pri" href="#/learn">${started?"كمّل من حيث وقفت":"ابدأ الدرس الأول"}</a>`
+            : `<a class="btn pri" href="#/auth">اعمل حساب وابدأ</a>`}
+          <a class="btn" href="#/learn">شوف الدروس</a>
+        </div>
+        <p class="hero-note">${state.user ? "تقدمك محفوظ على حسابك." : "الحساب مجاني وبالإيميل بس، وبيفتحلك حفظ التقدم والرتبة."}</p>
+      </div>
+      <div>
+        <div class="lcard">
+          <a class="thumb" href="#/learn" aria-label="افتح الدرس الأول">
+            <img src="https://i.ytimg.com/vi/${first.video}/hqdefault.jpg" alt="">
+            <span class="play"><i></i></span>
+          </a>
+          <div class="body">
+            <div class="row"><span class="num">الدرس ١</span> · <span>${first.minutes} دقيقة</span> · <span>فيديو + مهمة</span></div>
+            <h3>${bdi(esc(first.title))}</h3>
+            <p>${bdi(esc(first.summary))}</p>
+            <div class="foot">
+              <a class="btn pri sm" href="#/learn">ابدأ من هنا</a>
+              <span class="small muted">أول درس مفتوح من غير أي متطلبات</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="num">${LESSONS.length}</b><span>درس</span></div>
+      <div class="stat"><b class="num">${hours(totalMinutes)}</b><span>ساعة دراسة وتدريب</span></div>
+      <div class="stat"><b class="num">5</b><span>مراحل</span></div>
+      <div class="stat"><b class="num">${RANKS.length}</b><span>رتب متدرجة</span></div>
+    </div>
+    <p class="hero-caption">${hours(totalMinutes)} ساعة دي وقت دراسة كامل: الدرس نفسه أقصر، والمهمة العملية واللابات بتاخد الباقي. مفيش فيديو بيتحمّل، ومفيش ساعة بتتعدّ عليك وانت مش شغال.</p>
+  </div></section>
+
+  <section class="block tight"><div class="wrap">
+    <div class="sec-head"><div><h2>إزاي المسار شغال</h2><p>تلات خطوات في كل درس، ومفيش درس بيفتح قبل اللي قبله.</p></div></div>
+    <div class="steps">
+      <div class="step"><div class="n num">١</div><h4>شوف الدرس</h4><p>فيديو جوه الصفحة، من غير ما تسيب الموقع ولا تفتح تاب تاني.</p></div>
+      <div class="step"><div class="n num">٢</div><h4>اعمل المهمة</h4><p>مهمة عملية مكتوبة تحت كل درس، بتعملها على جهازك أو في المتصفح.</p></div>
+      <div class="step"><div class="n num">٣</div><h4>قيس نفسك</h4><p>معيار نجاح واضح. لو مش قادر عليه، متعدّيش الدرس.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><div><h2>الخريطة</h2><p>كل مرحلة بتفتح اللي بعدها. مفيش درس بيتفتح قبل اللي قبله، عشان متتوهش.</p></div>
+      <a class="btn sm" href="#/learn">افتح الدروس</a></div>
+    <div class="stages">${STAGES.map(s=>{
+      const ls = stageLessons(s.n);
+      const mins = ls.reduce((a,l)=>a+l.minutes,0);
+      const done = ls.filter(l=>state.done.has(l.id)).length;
+      const pct = Math.round(done/ls.length*100);
+      return `<a class="stage" href="#/learn">
+        <span class="big num">${s.n}</span>
+        <h3>${s.title}</h3>
+        <p>${bdi(esc(s.desc))}</p>
+        <div class="meta"><span class="num">${hours(mins)} ساعة</span><span class="num">${ls.length} دروس</span><span class="num">${done}/${ls.length} خلصت</span></div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+      </a>`}).join("")}</div>
+  </div></section>
+
+  <section class="block tight"><div class="wrap">
+    <div class="rstrip">
+      <div>
+        <div class="now">رتبتك دلوقتي</div>
+        <div class="rankname">${r.name}</div>
+      </div>
+      <div class="bar"><i style="width:${pctToNext}%"></i></div>
+      <div class="small muted">${nx?`فاضل ${hours(nx.at*60-m)} ساعة على ${nx.name}`:"وصلت آخر رتبة"}</div>
+      <a class="btn sm" href="#/me">الرتب كلها</a>
+    </div>
+  </div></section>
+
+  <section class="block tight"><div class="wrap">
+    <div class="band">
+      <div>
+        <h2>${state.user?"الدرس الأول مستنيك":"ابدأ من الدرس الأول النهاردة"}</h2>
+        <p>${state.user?"تقدمك محفوظ، وكل درس بيخلص بيفتح اللي بعده.":"٢٠ دقيقة فيديو، ومهمة واحدة، ومعيار تقيس بيه نفسك."}</p>
+      </div>
+      <a class="btn" href="${state.user?"#/learn":"#/auth"}">${state.user?"افتح الدرس الأول":"اعمل حساب مجاني"}</a>
+    </div>
+  </div></section>
+  ${footer()}`;
+}
+
+/* ---------- auth ---------- */
+function viewAuth(){
+  const su = state.authMode !== "signin";
+  return `${topBar()}${notice()}
+  <div class="wrap"><div class="auth-wrap">
+    <div class="auth-card">
+      <h1>${su?"اعمل حسابك":"ارجع لمسارك"}</h1>
+      <p class="sub">${su?"الإيميل وكلمة سر وبس. تقدمك هيتحفظ من أول درس.":"سجّل دخولك وكمّل من حيث وقفت."}</p>
+      <div class="tabs">
+        <button data-act="mode" data-mode="signup" class="${su?"on":""}">حساب جديد</button>
+        <button data-act="mode" data-mode="signin" class="${su?"":"on"}">دخول</button>
+      </div>
+      ${su?`<div class="field"><label for="f-user">الاسم اللي يظهر في الترتيب</label><input id="f-user" type="text" autocomplete="nickname" placeholder="مثلاً: أحمد"></div>`:""}
+      <div class="field"><label for="f-email">الإيميل</label><input id="f-email" type="email" autocomplete="email" placeholder="you@example.com" dir="ltr"></div>
+      <div class="field"><label for="f-pass">كلمة السر</label><input id="f-pass" type="password" autocomplete="${su?"new-password":"current-password"}" placeholder="٨ حروف على الأقل" dir="ltr"></div>
+      <button class="btn pri wide" data-act="submit-auth" style="margin-top:6px">${su?"أنشئ الحساب":"دخول"}</button>
+      <p class="small muted" style="margin-top:14px">${su?"أول حساب بيتسجل بياخد صلاحية المدير تلقائيًا.":"مش فاكر كلمة السر؟ اعمل حساب جديد بنفس الإيميل لو مش موجود."}</p>
+    </div>
+    <div class="auth-side">
+      <h2>كل اللي محتاجه في مكان واحد</h2>
+      <p class="muted" style="font-size:14.5px">المسار مبني على مصادر اتقريت فعلًا، مش فيديوهات عشوائية.</p>
+      <ul>
+        <li><span class="tick">✓</span><span><b>٢٤ درس</b> مرتبين، كل درس بيفتح اللي بعده.</span></li>
+        <li><span class="tick">✓</span><span><b>مهمة عملية</b> ومعيار نجاح تحت كل درس.</span></li>
+        <li><span class="tick">✓</span><span><b>تقدم محفوظ</b> بالساعات، ورتبة بتتحرك معاك.</span></li>
+      </ul>
+    </div>
+  </div></div>
+  ${footer()}`;
+}
+
+/* ---------- learn ---------- */
+function viewLearn(){
+  const active = LESSONS.find(l=>l.id===state.active) || LESSONS.find(l=>!state.done.has(l.id) && unlocked(l.id)) || LESSONS[0];
+  state.active = active.id;
+  const next = LESSONS[idx(active.id)+1];
+  const m = doneMinutes();
+  const rail = STAGES.map(s=>{
+    const ls = stageLessons(s.n);
+    return `<div class="stg">المرحلة ${s.n} · ${s.title}</div>` + ls.map(l=>{
+      const isDone = state.done.has(l.id), isOn = l.id===active.id, open = unlocked(l.id);
+      return `<a href="#/learn" data-act="pick" data-id="${l.id}" class="${isOn?"on":""} ${isDone?"done":""} ${open?"":"locked"}">
+        <span class="ic">${isDone?"✓":(open?"":(isOn?"":"🔒"))}</span>
+        <span class="t">${bdi(esc(l.title))}</span>
+      </a>`;
+    }).join("");
+  }).join("");
+  return `${topBar()}${notice()}
+  <div class="wrap"><div class="learn">
+    <main>
+      <div class="player-card">
+        ${active.kind==="video" && active.video ? `<div class="player"><iframe src="https://www.youtube.com/embed/${active.video}?rel=0&modestbranding=1&playsinline=1" title="${esc(active.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`
+        : `<div class="player" style="display:grid;place-items:center;color:#fff"><div style="text-align:center;padding:30px"><p style="font-size:15px;opacity:.8">الدرس ده لاب تفاعلي</p><a class="btn" style="margin-top:14px" href="${active.url||"#"}" target="_blank" rel="noopener">افتح المنصة في تاب جديد</a></div></div>`}
+        <div class="lesson-body">
+          <div class="crumb"><span>المرحلة ${active.s}</span><span>·</span><span class="num">الدرس ${idx(active.id)+1} من ${LESSONS.length}</span><span>·</span><span class="num">${active.minutes} دقيقة</span></div>
+          <h2>${bdi(esc(active.title))}</h2>
+          <p class="sum">${bdi(esc(active.summary))}</p>
+          <div class="boxes">
+            <div class="box"><h5>المهمة</h5><p>${bdi(esc(active.task))}</p></div>
+            <div class="box"><h5>معيار النجاح</h5><p>${bdi(esc(active.check))}</p></div>
+          </div>
+          <div class="lesson-actions">
+            ${state.done.has(active.id)
+              ? `<button class="btn" data-act="undo" data-id="${active.id}">إلغاء الإتمام</button><span class="done-pill">خلصت ✓</span>`
+              : `<button class="btn pri" data-act="done" data-id="${active.id}">خلّصت الدرس</button>`}
+            <span class="spacer"></span>
+            ${next?`<button class="btn ghost" data-act="pick" data-id="${next.id}" ${!state.done.has(active.id)?"disabled":""}>الدرس اللي بعده ←</button>`:""}
+          </div>
+          ${!state.user?`<p class="small muted" style="margin-top:14px">التقدم مش محفوظ لأنك مش مسجّل. <a href="#/auth" style="color:var(--teal)">سجّل في ٢٠ ثانية</a>.</p>`:""}
+        </div>
+      </div>
+    </main>
+    <aside class="rail">
+      <div class="rail-head">
+        <div class="lbl"><span>تقدمك</span><span class="num">${state.done.size} من ${LESSONS.length} · ${hours(m)} ساعة</span></div>
+        <div class="bar"><i style="width:${Math.round(state.done.size/LESSONS.length*100)}%"></i></div>
+      </div>
+      ${rail}
+    </aside>
+  </div></div>
+  ${footer()}`;
+}
+
+/* ---------- me ---------- */
+function viewMe(){
+  if(!state.user) return `${topBar()}${notice()}<div class="wrap"><div class="auth-card" style="max-width:460px;margin:70px auto">
+    <h1>محتاج تسجّل</h1><p class="sub">عشان نحفظ تقدمك ونحسب رتبتك.</p>
+    <a class="btn pri wide" href="#/auth">تسجيل</a></div></div>${footer()}`;
+  const m = doneMinutes(), r = rankFor(m), nx = nextRank(m);
+  const pct = nx ? Math.min(100, Math.round(((m - r.at*60) / ((nx.at - r.at)*60))*100)) : 100;
+  return `${topBar()}${notice()}
+  <div class="wrap">
+    <div class="page-head">
+      <h1>${esc(state.profile?.username||"")}</h1>
+      <p>رتبتك دلوقتي: <b style="color:var(--teal)">${r.name}</b> · ${r.note}</p>
+    </div>
+    <div class="cards">
+      <div class="card"><b class="num">${hours(m)}</b><span>ساعة مكتملة</span></div>
+      <div class="card"><b class="num">${state.done.size}</b><span>درس مكتمل من ${LESSONS.length}</span></div>
+      <div class="card"><b class="num">${Math.round(m/totalMinutes*100)}%</b><span>من المسار</span></div>
+    </div>
+    <div class="next-rank">
+      <div class="row"><span>${nx?`فاضل <b class="num">${hours(nx.at*60-m)}</b> ساعة على <b>${nx.name}</b>`:"وصلت آخر رتبة"}</span><span class="small muted num">${Math.round(pct)}%</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+    </div>
+    <div style="margin-top:34px"><h2 style="font-size:20px;margin-bottom:4px">الرتب</h2><p class="small muted">الرتبة بتتحرك بالساعات اللي خلصتها، مش بالاشتراك.</p></div>
+    ${rankLadder(m)}
+  </div>
+  ${footer()}`;
+}
+
+/* ---------- admin ---------- */
+function viewAdmin(){
+  if(!state.profile || state.profile.role!=="admin") return `${topBar()}${notice()}<div class="wrap"><div class="auth-card" style="max-width:460px;margin:70px auto"><h1>الصفحة دي للمدير</h1><p class="sub">الدخول هنا محمي في قاعدة البيانات نفسها.</p><a class="btn wide" href="#/" style="margin-top:8px">ارجع للمسار</a></div></div>${footer()}`;
+  return `${topBar()}${notice()}
+  <div class="wrap">
+    <div class="page-head"><h1>الإدارة</h1><p>الأعضاء والأدوار. التغيير محمي في قاعدة البيانات نفسها.</p></div>
+    <div id="admin-users" style="margin-top:20px"><p class="small muted">جاري التحميل…</p></div>
+  </div>
+  ${footer()}`;
+}
+
+async function loadAdmin(){
+  const box = document.getElementById("admin-users");
+  if(!box || !sb) return;
+  const { data, error } = await sb.from("profiles").select("id,username,role,created_at").order("created_at");
+  if(error){ box.innerHTML = `<div class="note err">${esc(error.message)}</div>`; return; }
+  if(!data || !data.length){ box.innerHTML = `<div class="note">مفيش أعضاء لسه.</div>`; return; }
+  box.innerHTML = `<div class="table">
+    <div class="trow head"><span>الاسم</span><span>الدور</span><span>تغيير</span></div>
+    ${data.map(u=>`<div class="trow">
+      <span>${esc(u.username||"—")}</span>
+      <span><span class="role-badge ${u.role}">${u.role==="admin"?"مدير":(u.role==="member"?"عضو":"عادي")}</span></span>
+      <span style="white-space:nowrap">
+        ${u.role!=="member"?`<button class="btn sm" data-act="role" data-id="${u.id}" data-role="member">عضو</button> `:""}
+        ${u.role!=="admin"?`<button class="btn sm" data-act="role" data-id="${u.id}" data-role="admin">مدير</button> `:""}
+        ${u.role!=="user"?`<button class="btn sm ghost" data-act="role" data-id="${u.id}" data-role="user">عادي</button>`:""}
+      </span>
+    </div>`).join("")}
+  </div>`;
+}
+
+</script>
+<script>
+function render(){
+  const hash = location.hash || "#/";
+  let html;
+  if(hash.startsWith("#/auth")) html = viewAuth();
+  else if(hash.startsWith("#/learn")) html = viewLearn();
+  else if(hash.startsWith("#/me")) html = viewMe();
+  else if(hash.startsWith("#/admin")) html = viewAdmin();
+  else html = viewHome();
+  document.getElementById("app").innerHTML = html;
+  if(hash.startsWith("#/admin")) loadAdmin();
+}
+document.addEventListener("click", async (e)=>{
+  const el = e.target.closest("[data-act]");
+  if(!el) return;
+  const act = el.dataset.act;
+  if(act==="pick"){
+    const id = Number(el.dataset.id);
+    if(!unlocked(id)){ toast("الدرس ده مقفول. خلّص اللي قبله الأول","err"); return; }
+    state.active = id; render(); window.scrollTo({top:0,behavior:"smooth"}); return;
+  }
+  if(act==="done"){ await complete(Number(el.dataset.id)); return; }
+  if(act==="undo"){ await uncomplete(Number(el.dataset.id)); return; }
+  if(act==="mode"){ state.authMode = el.dataset.mode; render(); return; }
+  if(act==="logout"){ if(sb) await sb.auth.signOut(); state.user=null; state.profile=null; state.done=new Set(); location.hash="#/"; render(); return; }
+  if(act==="submit-auth"){ await submitAuth(); return; }
+  if(act==="role"){
+    const { error } = await sb.from("profiles").update({role:el.dataset.role}).eq("id", el.dataset.id);
+    if(error) toast("مش قادر أغيّر الدور: "+error.message,"err"); else { toast("اتغيّر"); loadAdmin(); }
+    return;
+  }
+});
+async function submitAuth(){
+  const email = (document.getElementById("f-email")||{}).value?.trim();
+  const pass = (document.getElementById("f-pass")||{}).value || "";
+  const uname = (document.getElementById("f-user")||{}).value?.trim();
+  if(!email || !pass){ toast("اكتب الإيميل وكلمة السر","err"); return; }
+  if(!sb){ toast("الاتصال بالسيرفر مش شغال","err"); return; }
+  if(state.authMode==="signup"){
+    const { data, error } = await sb.auth.signUp({email, password:pass, options:{data:{username:uname||email.split("@")[0]}}});
+    if(error){ toast(error.message,"err"); return; }
+    if(data.session){ state.user = data.user; await loadProfile(); await loadProgress(); toast("أهلاً بيك. ابدأ بالدرس الأول"); location.hash="#/learn"; render(); }
+    else toast("الحساب اتعمل. سجّل دخول.","ok");
+  } else {
+    const { data, error } = await sb.auth.signInWithPassword({email, password:pass});
+    if(error){ toast(error.message,"err"); return; }
+    state.user = data.user; await loadProfile(); await loadProgress(); toast("رجعت"); location.hash="#/learn"; render();
+  }
+}
+window.addEventListener("hashchange", render);
+(async function init(){ state.authMode="signup"; await loadUser(); render(); })();
+</script>
+</body></html>
+
+</script>
+</body>
+</html>
